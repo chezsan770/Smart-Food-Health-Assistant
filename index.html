@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NutriSmart | Your AI Health Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Barcode Scanner Library -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+    
+    <!-- Onboarding / Landing Page -->
+    <div id="onboarding" class="full-overlay active">
+        <div class="onboarding-content">
+            <div class="hero-badge">STAY HEALTHY, STAY SMART</div>
+            <h1>Fuel your body, intelligently.</h1>
+            <p>Your AI-powered health companion that understands your goals and makes nutrition simple.</p>
+            
+            <div class="goal-grid">
+                <div class="goal-card" onclick="app.selectGoal('weight_loss', this)">
+                    <i class='bx bx-trending-down'></i>
+                    <div>
+                        <h4>Weight Loss</h4>
+                        <span>Shed calories safely</span>
+                    </div>
+                </div>
+                <div class="goal-card" onclick="app.selectGoal('muscle_gain', this)">
+                    <i class='bx bx-dumbbell'></i>
+                    <div>
+                        <h4>Muscle Gain</h4>
+                        <span>High protein focus</span>
+                    </div>
+                </div>
+                <div class="goal-card" onclick="app.selectGoal('balanced', this)">
+                    <i class='bx bx-bowl-hot'></i>
+                    <div>
+                        <h4>Balanced Diet</h4>
+                        <span>Optimal wellness</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-primary" onclick="app.completeOnboarding()">
+                Start Journey <i class='bx bx-right-arrow-alt'></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div id="app-container" class="app-container hidden">
+        
+        <div class="main-wrapper">
+            <!-- Header -->
+            <header class="top-nav">
+                <div class="greet">
+                    <h2>Hello! 👋</h2>
+                    <p id="context-msg">It's a beautiful morning for a walk.</p>
+                </div>
+                <div class="avatar">
+                    <i class='bx bx-user'></i>
+                </div>
+            </header>
+
+            <!-- Screens Wrapper -->
+            <main class="content-area">
+                
+                <!-- Dashboard Screen -->
+                <section id="screen-dashboard" class="screen active">
+                    <!-- Progress Card -->
+                    <div class="card animate-up">
+                        <div class="card-title">Daily Progress</div>
+                        <div class="nutrition-overview">
+                            <div class="ring-box">
+                                <svg viewBox="0 0 36 36" class="circular-chart">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path id="calorie-ring" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                </svg>
+                                <div class="ring-text">
+                                    <span id="cal-percent">0%</span>
+                                    <small>Calories</small>
+                                </div>
+                            </div>
+                            <div class="macro-bars">
+                                <div class="macro-bar">
+                                    <div class="bar-info"><span>Protein</span><span id="label-protein">0g</span></div>
+                                    <div class="bar-bg"><div id="bar-protein" class="bar-fill fill-protein" style="width: 0%"></div></div>
+                                </div>
+                                <div class="macro-bar">
+                                    <div class="bar-info"><span>Carbs</span><span id="label-carbs">0g</span></div>
+                                    <div class="bar-bg"><div id="bar-carbs" class="bar-fill fill-carbs" style="width: 0%"></div></div>
+                                </div>
+                                <div class="macro-bar">
+                                    <div class="bar-info"><span>Fats</span><span id="label-fats">0g</span></div>
+                                    <div class="bar-bg"><div id="bar-fats" class="bar-fill fill-fats" style="width: 0%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Smart Insight Card -->
+                    <div class="card insight-card animate-up" style="animation-delay: 0.1s">
+                        <div class="card-title"><i class='bx bxs-magic-beand'></i> AI Insights</div>
+                        <div class="insight-body" id="ai-insight">
+                            Analyzing your activity... It's warm today, make sure to drink at least 1L of water in the next 2 hours.
+                        </div>
+                    </div>
+
+                    <!-- Habits Card -->
+                    <div class="card animate-up" style="animation-delay: 0.2s">
+                        <div class="card-title"><i class='bx bxs-zap'></i> Focus Habits</div>
+                        <div class="habit-list">
+                            <div class="habit-row" onclick="app.toggleHabit(0, this)">
+                                <div class="check-box"><i class='bx bx-check'></i></div>
+                                <span>Morning Sunlight (10m)</span>
+                            </div>
+                            <div class="habit-row" onclick="app.toggleHabit(1, this)">
+                                <div class="check-box"><i class='bx bx-check'></i></div>
+                                <span>2L Water Intake</span>
+                            </div>
+                            <div class="habit-row" onclick="app.toggleHabit(2, this)">
+                                <div class="check-box"><i class='bx bx-check'></i></div>
+                                <span>No Sugary Snacks</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Scanner Screen -->
+                <section id="screen-scanner" class="screen">
+                    <div class="scanner-container">
+                        <div id="reader"></div>
+                        
+                        <div id="scanner-placeholder" class="scan-placeholder" onclick="app.startScanner()">
+                            <i class='bx bx-camera' style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <p>Tap to Start Camera</p>
+                        </div>
+
+                        <div id="scan-result" class="scan-result-card hidden animate-up">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                <div>
+                                    <h3 id="res-name">Item Name</h3>
+                                    <p id="res-brand" style="font-size: 0.85rem; color: var(--text-muted);">Brand Name</p>
+                                </div>
+                                <div id="res-score" class="health-badge health-healthy">Score A</div>
+                            </div>
+                            
+                            <div class="nutrition-overview" style="background: #f8fafc; padding: 1rem; border-radius: 12px; margin-bottom: 1rem;">
+                                <div style="flex: 1; text-align: center;">
+                                    <small style="display: block; color: var(--text-muted);">Cals</small>
+                                    <strong id="res-cal">0</strong>
+                                </div>
+                                <div style="flex: 1; text-align: center;">
+                                    <small style="display: block; color: var(--text-muted);">Pro</small>
+                                    <strong id="res-pro">0g</strong>
+                                </div>
+                                <div style="flex: 1; text-align: center;">
+                                    <small style="display: block; color: var(--text-muted);">Carb</small>
+                                    <strong id="res-carb">0g</strong>
+                                </div>
+                                <div style="flex: 1; text-align: center;">
+                                    <small style="display: block; color: var(--text-muted);">Fat</small>
+                                    <strong id="res-fat">0g</strong>
+                                </div>
+                            </div>
+
+                            <button class="btn-primary" onclick="app.logScannedMeal()">Log this Meal</button>
+                            <button class="btn-primary" onclick="app.resetScanner()" style="background: transparent; border: 1px solid var(--border); color: var(--text-main); margin-top: 10px; box-shadow: none;">Scan Another</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Grocery Screen -->
+                <section id="screen-grocery" class="screen">
+                    <div class="card animate-up">
+                        <div class="card-title">Smart Grocery List</div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 1.5rem;">
+                            <input type="text" id="grocery-input" placeholder="Add healthy items..." style="flex: 1; padding: 1rem; border-radius: 12px; border: 1px solid var(--border); outline: none;">
+                            <button class="btn-primary" onclick="app.addGroceryItem()" style="width: auto; padding: 1rem;"><i class='bx bx-plus'></i></button>
+                        </div>
+                        <div id="grocery-list" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <!-- Items here -->
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="app.switchTab('dashboard', this)">
+                <i class='bx bxs-home-circle'></i>
+                <span>Home</span>
+            </div>
+            <div class="scan-btn-main" onclick="app.switchTab('scanner', this)">
+                <i class='bx bx-scan'></i>
+            </div>
+            <div class="nav-item" onclick="app.switchTab('grocery', this)">
+                <i class='bx bx-basket'></i>
+                <span>Grocery</span>
+            </div>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
